@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canva Designer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #e1bee7 0%, #ba68c8 50%, #9c27b0 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        header {
+            background: linear-gradient(135deg, #9c27b0 0%, #673ab7 50%, #3f51b5 100%);
+            color: #fff;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        header p {
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: slideDown 1s ease-out 0.5s both;
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        nav a {
+            color: #333;
+            margin: 0 1.5rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        nav a:hover {
+            color: #9c27b0;
+            transform: scale(1.1);
+        }
+        section {
+            padding: 3rem 2rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            animation: fadeIn 1s ease-out both;
+            animation-delay: 0.2s;
+        }
+        section:nth-child(2) { animation-delay: 0.4s; }
+        section:nth-child(3) { animation-delay: 0.6s; }
+        section:nth-child(4) { animation-delay: 0.8s; }
+        section:nth-child(5) { animation-delay: 1s; }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        section:hover {
+            transform: translateY(-5px);
+        }
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: #9c27b0;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+        }
+        .gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            filter: brightness(1.1) saturate(1.2);
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .skill {
+            background: linear-gradient(135deg, #ba68c8 0%, #e1bee7 50%, #f8bbd9 100%);
+            color: #fff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            width: 180px;
+            font-weight: 700;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .skill:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(186, 104, 200, 0.4);
+        }
+        .skill::before {
+            content: "🧠";
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .project {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .project:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transform: translateY(-5px);
+        }
+        .project img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .project a {
+            display: inline-block;
+            background: linear-gradient(135deg, #9c27b0 0%, #673ab7 100%);
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+        }
+        .project a:hover {
+            background: linear-gradient(135deg, #673ab7 0%, #9c27b0 100%);
+            transform: scale(1.05);
+        }
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 15% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #000;
+        }
+        /* Form Styles */
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: #9c27b0;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        input:focus, textarea:focus {
+            border-color: #9c27b0;
+            outline: none;
+            box-shadow: 0 0 10px rgba(156, 39, 176, 0.3);
+        }
+        button {
+            background: linear-gradient(135deg, #9c27b0 0%, #673ab7 50%, #3f51b5 100%);
+            color: #fff;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            width: 100%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        button:hover {
+            transform: translateY(-2px);
+            animation: none;
+        }
+        footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            .projects {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>AAKASH KANOJIA</h1>
+        <p>Creative Canva Designer | Visual Storyteller</p>
+    </header>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <section id="about">
+        <h2>About Me</h2>
+<p style="color: blue; font-family: 'Arial';">Hi, I'm AAKASH KANOJIA, a passionate Canva designer who transforms ideas into stunning visuals. With a keen eye for color and composition, I create graphics that tell stories and engage audiences.</p>
+        <img src="https://img.freepik.com/premium-photo/poised-indian-college-boy-tailored-formal-suit_878783-15102.jpg?w=2000" alt="Your Photo" style="width: 150px; border-radius: 50%; display: block; margin: 1rem auto; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+    </section>
+    <section id="skills">
+        <h2>Skills</h2>
+        <div class="skills">
+            <div class="skill">Canva Mastery</div>
+            <div class="skill">Graphic Design</div>
+            <div class="skill">Brand Identity</div>
+            <div class="skill">Digital Art</div>
+            <div class="skill">UI/UX Design</div>
+            <div class="skill">Photo Editing</div>
+        </div>
+    </section>
+    <section id="gallery">
+        <h2>Design Gallery</h2>
+        <div class="gallery">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.NbpNcsXHlDCIjsX3RY9rXQHaEm?pid=Api&P=0&h=180" alt="Design 1">
+            <img src="https://cdn.dribbble.com/userupload/12138917/file/original-63e25057c683634d66d6f4dca95b23a8.jpg?resize=1200x800&vertical=center" alt="Design 2">
+            <img src="https://cdn.dribbble.com/userupload/19429507/file/original-e5d5704c57182be3d8e1d0207046448d.png?resize=1504x1128&vertical=center" alt="Design 3">
+            <img src="https://i.ytimg.com/vi/fVIohtf-v9k/maxresdefault.jpg" alt="Design 4">
+            <img src="https://marketplace.canva.com/EAE6fVw8hws/1/0/800w/canva-happy-birthday-q5-_BquVQkg.jpg" alt="Design 5">
+            <img src="https://marketplace.canva.com/EAFaqoqhC-Y/1/0/1600w/canva-green-and-white-sustainability-and-environment-modern-presentation-xmfKq9-zKzk.jpg" alt="Design 6">
+
+            <!-- Add more images as needed -->
+        </div>
+    </section>
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="projects">
+            <div class="project">
+                <img src="https://www.slideteam.net/wp/wp-content/uploads/2023/02/Social-Media-Marketing-Campaign-1.png" alt="Project 1">
+                <h3>Social Media Campaign</h3>
+                <p>Designed a vibrant series of posts that boosted engagement by 40% for a lifestyle brand.</p>
+                <a href="#" class="project-link" data-project="1">View Full Project</a>
+            </div>
+            <div class="project">
+                <img src="http://www.centerforengagedlearning.org/wp-content/uploads/2022/08/universal-design-in-the-classroom_social-media.png" alt="Project 2">
+                <h3>Logo & Branding</h3>
+                <p>Crafted a sleek logo and brand kit for a tech startup, emphasizing modern aesthetics.</p>
+                <a href="#" class="project-link" data-project="2">View Full Project</a>
+            </div>
+            <div class="project">
+                <img src="https://static.vecteezy.com/system/resources/previews/010/990/476/original/corporate-business-flyer-template-design-flyer-template-used-for-business-poster-layout-it-company-flyer-corporate-banners-and-leaflets-colorful-graphic-design-layout-vector.jpg" alt="Project 3">
+                <h3>Event Posters</h3>
+                <p>Created eye-catching posters for community events, blending creativity with functionality.</p>
+                <a href="#" class="project-link" data-project="3">View Full Project</a>
+            </div>
+        </div>
+
+
+    <!-- Modal for Projects -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Project Details</h2>
+            <p id="modalDescription">More details about the project will appear here.</p>
+            <img id="modalImage" src="" alt="Project Image" style="width: 100%; border-radius: 8px; margin-top: 1rem;">
+        </div>
+    </div>
+
+    <script>
+        // Modal functionality for projects
+        const modal = document.getElementById('projectModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalImage = document.getElementById('modalImage');
+        const closeBtn = document.getElementsByClassName('close')[0];
+
+        document.querySelectorAll('.project-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const projectId = this.getAttribute('data-project');
+                // Sample project data (replace with your own)
+                const projects = {
+                    1: { title: 'Social Media Campaign', desc: 'Detailed description: Created 10+ graphics, used Canva templates, resulted in 40% engagement boost.', img: 'https://www.slideteam.net/wp/wp-content/uploads/2023/02/Social-Media-Marketing-Campaign-1.png' },
+                    2: { title: 'Logo & Branding', desc: 'Detailed description: Designed logo from scratch, developed brand guidelines, delivered in multiple formats.', img: 'http://www.centerforengagedlearning.org/wp-content/uploads/2022/08/universal-design-in-the-classroom_social-media.png' },
+                    3: { title: 'Event Posters', desc: 'Detailed description: Produced 5 posters, incorporated event themes, printed and distributed.', img: 'https://static.vecteezy.com/system/resources/previews/010/990/476/original/corporate-business-flyer-template-design-flyer-template-used-for-business-poster-layout-it-company-flyer-corporate-banners-and-leaflets-colorful-graphic-design-layout-vector.jpg' }
+                };
+                const project = projects[projectId];
+                modalTitle.textContent = project.title;
+                modalDescription.textContent = project.desc;
+                modalImage.src = project.img;
+                modal.style.display = 'block';
+            });
+        });
+
+        closeBtn.onclick = function() {
+            modal.style.display = 'none';
+        };
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        };
+
+       
+    </script>
+</body>
+</html>
+<!-- Contact Section -->
+<section id="contact" class="py-20 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white relative">
+  <div class="max-w-5xl mx-auto px-6 text-center fade-in-up">
+    <h2 class="text-5xl font-bold gradient-text mb-8">Let's Work Together</h2>
+    <p class="text-gray-300 text-lg mb-12">
+      Have a project in mind or want to collaborate? Feel free to reach out — I’d love to hear your ideas!
+    </p>
+
+    <!-- Contact Form -->
+    <form
+      id="contact-form"
+      action="https://formspree.io/f/mjkaaybd"
+      method="POST"
+      class="glass rounded-2xl p-8 space-y-6 max-w-2xl mx-auto"
+    >
+      <div class="grid md:grid-cols-2 gap-6">
+        <input
+          type="text"
+          name="name"
+          placeholder="Your Name"
+          required
+          class="w-full bg-gray-800/50 border border-purple-500/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-400"
+        />
+        <input
+          type="email"
+          name="_replyto"
+          placeholder="Your Email"
+          required
+          class="w-full bg-gray-800/50 border border-purple-500/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-400"
+        />
+      </div>
+
+      <textarea
+        name="message"
+        rows="5"
+        placeholder="Your Message"
+        required
+        class="w-full bg-gray-800/50 border border-purple-500/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-400"
+      ></textarea>
+
+      <button
+        type="submit"
+        class="modern-btn text-white px-8 py-3 rounded-full font-semibold neon-glow transition-transform hover:scale-105"
+      >
+        Send Message ✉
+      </button>
+    </form>
+
+    <!-- Contact Info -->
+    <div class="mt-10 text-gray-400">
+      <p>
+        📩 Email:
+        <a
+          href="mailto:akashkanojia266@gmail.com"
+          class="text-purple-300 hover:text-purple-400"
+          >akashkanojia266@gmail.com</a
+        >
+      </p>
+      <p>
+        📞 Phone:
+        <a
+          href="tel:‪+918920030437‬"
+          class="text-purple-300 hover:text-purple-400"
+          >‪+91 8920030437‬</a
+        >
+      </p>
+      <p>
+        🌐 Connect:
+        <a
+          href="https://www.linkedin.com/in/aakash-kanojia-64050929a"
+          class="text-purple-300 hover:text-purple-400 ml-1"
+          >LinkedIn</a
+        >
+        |
+        <a
+          href="https://github.com/akashkanojia266-cpu"
+          class="text-purple-300 hover:text-purple-400 ml-1"
+          >GitHub</a
+        >
+      </p>
+    </div>
+  </div>
+
+<footer>
+    <p>&copy; 2025 Aakash Kanojia. All rights reserved.</p>
+</footer>
